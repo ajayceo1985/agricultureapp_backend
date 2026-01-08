@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dynamic Questions & Options</title>
+  <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"> -->
+  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body>
+  <div class="container mt-4">
+    <form id="addForm" action="/admin/questionspost" method="POST" enctype="multipart/form-data">
+      <div id="questionsContainer">
+        <!-- Question Block -->
+        <div class="questionGroup mb-4 border p-3 rounded">
+          <div class="mb-3 row">
+            <label class="col-sm-3 col-form-label">Question (EN)</label>
+            <div class="col-sm-9">
+              <input type="text" id="question_en" name="question_en" class="form-control" placeholder="Enter question (EN)" required>
+            </div>
+          </div>
+          <div class="mb-3 row">
+            <label class="col-sm-3 col-form-label">Question (DE)</label>
+            <div class="col-sm-9">
+              <input type="text" id="question_de" name="question_de" class="form-control" placeholder="Enter question (DE)" required>
+            </div>
+          </div>
+
+          <div class="optionsContainer">
+            <div class="mb-3 row option-field">
+              <label class="col-sm-3 col-form-label">Option(EN) 1</label>
+              <div class="col-sm-9">
+                <input type="text" class="form-control option-en" name="option_EN" placeholder="Enter option (EN)" required>
+              </div>
+            </div>
+            <div class="mb-3 row option-field">
+              <label class="col-sm-3 col-form-label">Option(DE) 1</label>
+              <div class="col-sm-9">
+                <input type="text" class="form-control option-de" name="option_DE" placeholder="Enter option (DE)" required>
+              </div>
+            </div>
+            <div class="mb-3 row option-field">
+              <label class="col-sm-3 col-form-label">Percentage(%)</label>
+              <div class="col-sm-9">
+                <input type="number" max="100" min="0" class="form-control percentage" name="option_percentage" placeholder="Enter percentage" required>
+              </div>
+            </div>
+            <div class="mb-3 row option-field">
+              <label class="col-sm-3 col-form-label">Type</label>
+              <div class="col-sm-9">
+                <select class="form-control type-select" name="option_type" required>
+                  <option value="1">Plus</option>
+                  <option value="2">Minus</option>
+                </select>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="text-end">
+            <button type="button" class="btn btn-sm btn-primary addOptionBtn">Add More Options</button>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <button type="submit" class="btn btn-primary">Submit</button>
+        <button type="reset" class="btn btn-outline-danger">Reset</button>
+        <button type="button" onclick="goback()" class="btn btn-sm btn-primary">
+          Back
+        </button>
+      </div>
+    </form>
+  </div>
+  <script src="../../../app-assets/vendors/js/forms/validation/jquery.validate.min.js"></script>
+  <script>
+    $(document).ready(function() {
+      // Add noSpace validation method
+      jQuery.validator.addMethod("noSpace", function(value, element) {
+        return value == '' || value.trim().length != 0;
+      }, "Space cannot be allowed");
+
+      // Add percentage validation method
+      jQuery.validator.addMethod("percentageSum", function() {
+        let total = 0;
+        $('.percentage').each(function() {
+          const val = parseFloat($(this).val()) || 0;
+          total += val;
+        });
+        return total === 100;
+      }, "The sum of all percentages must be exactly 100%");
+
+      // Add individual percentage validation
+      jQuery.validator.addMethod("validPercentage", function(value, element) {
+        const val = parseFloat(value);
+        return !isNaN(val) && val >= 0 && val <= 100;
+      }, "Please enter a valid percentage between 0 and 100");
+
+      // Initialize form validation
+      $("#addForm").validate({
+        ignore: [],
+        rules: {
+          "question_en": {
+            required: true,
+            noSpace: true
+          },
+          "question_de": {
+            required: true,
+            noSpace: true
+          },
+          "option_EN": {
+            required: true,
+            noSpace: true
+          },
+          "option_DE": {
+            required: true,
+            noSpace: true
+          },
+          "option_percentage": {
+            required: true,
+            noSpace: true,
+            validPercentage: true
+          },
+          "option_percentage": {
+            percentageSum: true
+          }
+        },
+        messages: {
+          "question_en": {
+            required: "This field is required!"
+          },
+          "question_de": {
+            required: "This field is required!"
+          },
+          "option_EN": {
+            required: "This field is required!"
+          },
+          "option_DE": {
+            required: "This field is required!"
+          },
+          "option_percentage": {
+            required: "This field is required!",
+            validPercentage: "Please enter a value between 0 and 100"
+          }
+        },
+        errorPlacement: function(error, element) {
+          error.addClass('text-danger mt-1');
+          error.insertAfter(element);
+        },
+        submitHandler: function(form) {
+          // Additional validation before submit
+          const totalPercentage = calculateTotalPercentage();
+
+          if (totalPercentage !== 100) {
+            Swal.fire({
+              icon: 'error',
+              title: 'Invalid Percentages',
+              text: 'The sum of all percentages must be exactly 100%'
+            });
+            return false;
+          }
+
+          form.submit();
+        }
+      });
+
+      // Calculate total percentage
+      function calculateTotalPercentage() {
+        let total = 0;
+        $('.percentage').each(function() {
+          const val = parseFloat($(this).val()) || 0;
+          total += val;
+        });
+        return total;
+      }
+
+      // Update percentage sum display on input change
+      $('body').on('input', '.percentage', function() {
+        const total = calculateTotalPercentage();
+        $('.percentage').each(function() {
+          const $this = $(this);
+          const val = parseFloat($this.val()) || 0;
+          if (val < 0) $this.val(0);
+          if (val > 100) $this.val(100);
+        });
+      });
+    });
+    $('#questionsContainer').on('click', '.addOptionBtn', function() {
+      const $group = $(this).closest('.questionGroup');
+      const $optionsContainer = $group.find('.optionsContainer');
+
+      const existingPairs = Math.floor($optionsContainer.find('.option-field').length / 4); // Now 4 fields per option set
+
+      if (existingPairs >= 3) {
+        Swal.fire({
+          icon: 'warning',
+          title: 'Maximum Options Reached',
+          text: 'You can only add up to 3 options.'
+        });
+        return;
+      }
+
+      const optionNumber = existingPairs + 1;
+
+      const optionHtml = `
+    <div class="mb-3 row option-field">
+      <label class="col-sm-3 col-form-label">Option(EN) ${optionNumber}</label>
+      <div class="col-sm-9">
+        <input type="text" class="form-control option-en" name="option_EN" placeholder="Enter option (EN)" required>
+      </div>
+    </div>
+    <div class="mb-3 row option-field">
+      <label class="col-sm-3 col-form-label">Option(DE) ${optionNumber}</label>
+      <div class="col-sm-9">
+        <input type="text" class="form-control option-de" name="option_DE" placeholder="Enter option (DE)" required>
+      </div>
+    </div>
+    <div class="mb-3 row option-field">
+      <label class="col-sm-3 col-form-label">Percentage(%)</label>
+      <div class="col-sm-9">
+        <input type="number" max="100" min="0" class="form-control percentage" name="option_percentage" placeholder="Enter percentage" required>
+      </div>
+    </div>
+    <div class="mb-3 row option-field">
+      <label class="col-sm-3 col-form-label">Type</label>
+      <div class="col-sm-9">
+        <select class="form-control type-select" name="option_type" required>
+          <option value="1">Plus</option>
+          <option value="2">Minus</option>
+        </select>
+      </div>
+    </div>
+  `;
+
+      $optionsContainer.append(optionHtml);
+    });
+
+    function goback() {
+      window.history.back();
+    }
+  </script>
+</body>
+
+</html>

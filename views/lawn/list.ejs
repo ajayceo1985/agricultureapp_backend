@@ -1,0 +1,241 @@
+<style>
+  .card-datatable {
+    padding: 20px;
+  }
+
+  button.swal2-confirm.btn.btn-primary {
+    margin-right: 12px !important;
+  }
+</style>
+<section class="app-user-list">
+  <div class="card">
+    <div class="card-header d-flex justify-content-end">
+      <div class="table_search">
+        <form action="/admin/lawdetails" method="GET">
+          <label for="searchInput">Search</label>
+          <input type="search" id="searchInput" name="search" value="<%= searchQuery %>" />
+          <!-- <button type="submit" class="btn btn-primary">Search</button> -->
+        </form>
+      </div>
+    </div>
+
+    <div class="card-datatable table-responsive pt-0">
+      <table id="myTable" class="user-list-table table">
+        <thead class="table-light">
+          <tr>
+            <th class="text-center">Sr.no</th>
+            <th class="text-center">Image</th>
+            <th class="text-center">Name</th>
+            <th class="text-center">question</th>
+            <th class="text-center">answer</th>
+            <th class="text-center">Percentage(%)</th>
+            <!-- <th class="text-center">Status</th>   -->
+            <th class="text-center">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (data.length === 0) { %>
+          <tr>
+            <td colspan="8" class="text-center">no data found</td>
+          </tr>
+          <% } else { %>
+          <% data.forEach((item, i) => { %>
+          <tr data-id="<%= item.id %>">
+            <td><%= i + 1 %></td>
+            <td>
+              <% if (item.user && item.user.image) { %>
+              <img src="/images/<%= item.user.image %>" alt="User Image" style="width: 50px; height: 50px; object-fit: cover; border-radius: 10px;" />
+              <% } else { %>
+              <img src="/images/default.png" alt="No Image" style="width: 50px; height: 50px; object-fit: cover; border-radius: 10px;" />
+              <% } %>
+            </td>
+            <td class="text-center"><%= item.user?.name || 'No Name' %></td>
+
+            <td class="text-center"><%= item.question?.question_en || 'No question' %></td>
+            <td class="text-center"><%= item.answer?.answer_en || 'No answer' %></td>
+            <td class="text-center"><%= item.answer?.persentage || 'No persentage' %></td>
+
+            <!-- <td class="text-center">
+              <% if (item.status == 0) { %>
+              <button data-id="<%= item.id %>" data-status="0" class="btn btn-danger status-toggle">Inactive</button>
+              <% } else { %>
+              <button data-id="<%= item.id %>" data-status="1" class="btn btn-success status-toggle">Active</button>
+              <% } %>
+            </td> -->
+            <td class="text-center">
+              <a href="/admin/lawdetailview/<%= item.id %>" class="btn btn-primary"><i class="me-80" data-feather="eye"></i></a>
+              <a href="#" onclick="deleteUser('<%= item.id %>', event)" class="btn btn-danger"><i class="me-80" data-feather="trash"></i></a>
+            </td>
+          </tr>
+          <% }) %>
+          <% } %>
+        </tbody>
+
+      </table>
+
+      <div class="d-flex justify-content-end pt-4">
+        <nav aria-label="Page navigation example">
+          <ul class="pagination">
+            <!-- Previous button -->
+            <% if (currentPage > 1) { %>
+            <li class="page-item">
+              <a class="page-link" href="/admin/lawdetails?page=<%= currentPage - 1 %>&limit=<%= limit %>&search=<%= searchQuery %>">
+                Previous
+              </a>
+            </li>
+            <% } else { %>
+            <li class="page-item disabled">
+              <a class="page-link" href="#">Previous</a>
+            </li>
+            <% } %>
+
+            <!-- Page numbers -->
+            <% for (let i = 1; i <= totalPages; i++) { %>
+            <li class="page-item <%= (i === currentPage) ? 'active' : '' %>">
+              <a class="page-link" href="/admin/lawdetails?page=<%= i %>&limit=<%= limit %>&search=<%= searchQuery %>">
+                <%= i %>
+              </a>
+            </li>
+            <% } %>
+
+            <!-- Next button -->
+            <% if (currentPage < totalPages) { %>
+            <li class="page-item">
+              <a class="page-link" href="/admin/lawdetails?page=<%= currentPage + 1 %>&limit=<%= limit %>&search=<%= searchQuery %>">
+                Next
+              </a>
+            </li>
+            <% } else { %>
+            <li class="page-item disabled">
+              <a class="page-link" href="#">Next</a>
+            </li>
+            <% } %>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEGIN: Page JS-->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script>
+<script>
+  $(window).on("load", function() {
+    if (feather) {
+      feather.replace({
+        width: 14,
+        height: 14,
+      });
+    }
+  });
+
+  $(document).ready(function() {
+    $(document).on("click", ".status-toggle", function() {
+      let button = $(this);
+      let userId = button.attr("data-id");
+      let currentStatus = button.attr("data-status");
+      let newStatus = currentStatus === "1" ? "0" : "1";
+
+      // $.ajax({
+      //   method: "POST",
+      //   url: "/admin/",
+      //   data: {
+      //     id: userId,
+      //     status: newStatus,
+      //   },
+      //   success: function(response) {
+      //     if (response.success) {
+      //       if (newStatus === "1") {
+      //         button
+      //           .text("Active")
+      //           .removeClass("btn-danger")
+      //           .addClass("btn-success");
+      //       } else {
+      //         button
+      //           .text("Inactive")
+      //           .removeClass("btn-success")
+      //           .addClass("btn-danger");
+      //       }
+      //       button.attr("data-status", newStatus);
+      //       toastr.success("Status updated successfully.");
+      //     } else {
+      //       toastr.error("Status change failed.");
+      //     }
+      //   },
+      //   error: function() {
+      //     toastr.error("An error occurred while changing the status.");
+      //   },
+      // });
+    });
+  });
+
+  function deleteUser(user_id, event) {
+    event.preventDefault();
+
+    const swalWithBootstrapButtons = Swal.mixin({
+      customClass: {
+        confirmButton: "btn btn-primary",
+        cancelButton: "btn btn-danger",
+      },
+      buttonsStyling: false,
+    });
+
+    swalWithBootstrapButtons
+      .fire({
+        title: "Are you sure?",
+        text: "You won't be able to revert this!",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonText: "Yes, delete it!",
+        cancelButtonText: "No, cancel!",
+        reverseButtons: false,
+      })
+      .then((result) => {
+        if (result.isConfirmed) {
+          $.ajax({
+            type: "POST",
+            url: `/admin/lawndelete/${user_id}`,
+            data: {
+              id: user_id,
+            },
+            success: function(response) {
+              if (response.success) {
+                swalWithBootstrapButtons
+                  .fire({
+                    title: "Deleted!",
+                    text: "The entry has been deleted..",
+                    icon: "success",
+                  })
+                  .then(() => {
+                    location.reload();
+                  });
+              } else {
+                swalWithBootstrapButtons.fire({
+                  title: "Error!",
+                  text: "Something went wrong.",
+                  icon: "error",
+                });
+              }
+            },
+            error: function() {
+              swalWithBootstrapButtons.fire({
+                title: "Error!",
+                text: "An error occurred while deleting",
+                icon: "error",
+              });
+            },
+          });
+        } else if (result.dismiss === Swal.DismissReason.cancel) {
+          swalWithBootstrapButtons.fire({
+            title: "Cancelled",
+            text: "The entry is safe ",
+            icon: "error",
+          });
+        }
+      });
+  }
+</script>
+</body>
+
+</html>

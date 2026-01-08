@@ -1,0 +1,114 @@
+<div class="content-overlay"></div>
+<div class="header-navbar-shadow"></div>
+<div class="content-wrapper container-xxl p-0">
+  <div class="content-header row"></div>
+
+  <div class="content-body">
+    <!-- View Question Page Starts -->
+    <section id="dashboard-ecommerce">
+      <div class="row match-height">
+        <div class="col-md-12 col-12">
+          <div class="card">
+            <div class="card-header d-flex align-items-center justify-content-between">
+
+              <h4 class="card-title mb-0">View Question</h4>
+            </div>
+
+            <div class="card-body">
+              <form class="form form-horizontal">
+                <div class="row">
+                  <!-- Question (EN) -->
+                  <div class="col-12">
+                    <div class="pb-1 row">
+                      <div class="col-sm-3">
+                        <label class="col-form-label">Question (EN)</label>
+                      </div>
+                      <div class="col-sm-9">
+                        <input type="text" readonly value="<%- findDetails.question_en %>" class="form-control" placeholder="Question (EN)" />
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Question (DE) -->
+                  <div class="col-12">
+                    <div class="pb-1 row">
+                      <div class="col-sm-3">
+                        <label class="col-form-label">Question (DE)</label>
+                      </div>
+                      <div class="col-sm-9">
+                        <input type="text" readonly value="<%- findDetails.question_de %>" class="form-control" placeholder="Question (DE)" />
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Answer Options -->
+                  <% find_ans.forEach((content, i) => { %>
+                  <!-- Option (EN) -->
+                  <div class="col-12">
+                    <div class="pb-1 row">
+                      <div class="col-sm-3">
+                        <label class="col-form-label">Option (EN) <%= i + 1 %></label>
+                      </div>
+                      <div class="col-sm-9">
+                        <input type="text" readonly value="<%- content.answer_en %>" class="form-control" placeholder="Option (EN)" />
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Option (DE) -->
+                  <div class="col-12">
+                    <div class="pb-1 row">
+                      <div class="col-sm-3">
+                        <label class="col-form-label">Option (DE) <%= i + 1 %></label>
+                      </div>
+                      <div class="col-sm-9">
+                        <input type="text" readonly value="<%- content.answer_de %>" class="form-control" placeholder="Option (DE)" />
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Percentage -->
+                  <div class="col-12">
+                    <div class="pb-1 row">
+                      <div class="col-sm-3">
+                        <label class="col-form-label">Percentage(%)</label>
+                      </div>
+                      <div class="col-sm-9">
+                        <input type="text" readonly value="<%- content.persentage %>" class="form-control" placeholder="Percentage" />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-12">
+                    <div class="pb-1 row">
+                      <div class="col-sm-3">
+                        <label class="col-form-label">Percentage Type</label>
+                      </div>
+                      <div class="col-sm-9">
+                        <input type="text" readonly value="<%= content.type == 1 ? 'Plus' : (content.type == 2 ? 'Minus' : '') %>" class="form-control" placeholder="type" />
+                      </div>
+                    </div>
+                  </div>
+
+                  <% }) %>
+
+                </div>
+                <div class="d-flex align-items-center justify-content-center">
+                  <button type="button " onclick="goback()" class="btn btn-md btn-primary">
+                    Back
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- View Question Page Ends -->
+  </div>
+</div>
+<script>
+  function goback() {
+    window.history.back();
+  }
+</script>

@@ -1,0 +1,173 @@
+<div class="card shadow rounded-3">
+  <div class="card-body">
+    <form class="auth-register-form" action="/admin/profileupdate" method="POST" enctype="multipart/form-data">
+      <div class="row">
+        <!-- Image Upload Section -->
+        <div class="col-md-4 d-flex flex-column align-items-center mb-1">
+          <div class="image-container position-relative col-12" style="width: 100%; height: 300px">
+            <img src="/images/<%= profile.image %>" alt="Profile Image" style="
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                border-radius: 20px;
+              " />
+            <div class="icon-overlay position-absolute d-flex align-items-center justify-content-center" style="bottom: 10px; right: 10px; cursor: pointer">
+              <i class="fa-solid fa-plus" style="
+                  font-size: 24px;
+                  color: white;
+                  background: rgba(6, 6, 6, 0.5);
+                  padding: 8px;
+                  border-radius: 50%;
+                "></i>
+            </div>
+            <input type="file" id="image" name="image" accept="image/*" style="display: none" />
+          </div>
+        </div>
+
+        <!-- Form Fields -->
+        <div class="col-md-8">
+          <div class="mb-1">
+            <label for="register-email" class="form-label">Email</label>
+            <input type="email" class="form-control" id="email" value="<%= profile.email %>" name="email" placeholder="john@example.com" aria-describedby="register-email" tabindex="2" disabled />
+          </div>
+          <div class="mb-1">
+            <label for="register-first-name" class="form-label">Name</label>
+            <input type="text" class="form-control" id="name" name="name" placeholder="John" value="<%= profile.name %>" aria-describedby="register-first-name" minlength="2" maxlength="20" tabindex="3" oninput="this.value = this.value.replace(/[^a-zA-Z\s]/g, '').replace(/^\s+/g, '').replace(/\s{2,}/g, ' ');" required />
+          </div>
+          <div class="mb-1">
+            <label for="link" class="form-label">Link</label>
+            <input type="url" class="form-control" id="link" value="<%= profile.link %>" name="link" aria-describedby="link" tabindex="2" placeholder="https://example.com" required />
+          </div>
+
+
+          <!-- Phone Number -->
+          <div class="mb-1">
+            <label for="phone" class="form-label">Phone Number</label>
+            <div class="input-group">
+              <span class="input-group-text" style="padding: 0">
+                <input id="country_code" type="text" class="form-control border-0" name="country_code" value="<%= profile.country_code %>" placeholder="+1" style="width: 60px" oninput="this.value = this.value.replace(/[^0-9+]/g, '').replace(/(?!^)\+/g, '')" required />
+              </span>
+              <input type="text" class="form-control" id="phone_number" name="phone_number" placeholder="" minlength="10" maxlength="10" value="<%= profile.phone_number %>" oninput="this.value = this.value.replace(/[^0-9]/g, '').substring(0, 10);" required />
+            </div>
+            <small id="country-code-error" class="text-danger" style="display: none">
+              Please enter a valid country code starting with +
+            </small>
+            <small id="phone-error" class="text-danger" style="display: none">
+              Please enter a 10-digit phone number.
+            </small>
+          </div>
+
+          <div class="d-flex justify-content-between">
+            <button type="submit" class="btn custom-green-btn">Update</button>
+          </div>
+
+          <style>
+            .custom-green-btn {
+              background-color: #28a745;
+              border-color: #28a745;
+              color: #ffff;
+            }
+
+            .custom-green-btn:hover {
+              background-color: #218838;
+              border-color: #1e7e34;
+            }
+          </style>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- JS Script -->
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const countryCodeInput = document.getElementById("country_code");
+    const phoneInput = document.getElementById("phone");
+    const countryCodeError = document.getElementById("country-code-error");
+    const phoneError = document.getElementById("phone-error");
+
+    document.querySelector("form").addEventListener("submit", function(event) {
+      let hasError = false;
+
+      // Country code validation (must start with + followed by 1-4 digits)
+      const codeValue = countryCodeInput.value.trim();
+      if (!/^\+[1-9]\d{0,3}$/.test(codeValue)) {
+        event.preventDefault();
+        countryCodeInput.classList.add("is-invalid");
+        countryCodeError.style.display = "block";
+        hasError = true;
+        countryCodeInput.focus();
+      } else {
+        countryCodeInput.classList.remove("is-invalid");
+        countryCodeError.style.display = "none";
+      }
+
+      // Phone number validation
+      if (phoneInput.value.length !== 10) {
+        event.preventDefault();
+        phoneInput.classList.add("is-invalid");
+        phoneError.style.display = "block";
+        if (!hasError) phoneInput.focus();
+        hasError = true;
+      } else {
+        phoneInput.classList.remove("is-invalid");
+        phoneError.style.display = "none";
+      }
+    });
+
+    phoneInput.addEventListener("input", function() {
+      this.value = this.value.replace(/\D/g, "").substring(0, 10);
+      if (this.value.length === 10) {
+        phoneInput.classList.remove("is-invalid");
+        phoneError.style.display = "none";
+      }
+    });
+
+    countryCodeInput.addEventListener("input", function() {
+      if (/^\+\d{1,4}$/.test(this.value.trim())) {
+        countryCodeInput.classList.remove("is-invalid");
+        countryCodeError.style.display = "none";
+      }
+    });
+  });
+
+  // Image preview logic
+  document.addEventListener("DOMContentLoaded", function() {
+    const imageInput = document.getElementById("image");
+    const imagePreview = document.querySelector(".image-container img");
+    const iconOverlay = document.querySelector(".icon-overlay");
+
+    if (iconOverlay) {
+      iconOverlay.addEventListener("click", function() {
+        imageInput.click();
+      });
+    }
+
+    imageInput.addEventListener("change", function() {
+      const file = this.files[0];
+      if (file) {
+        const validImageTypes = ["image/jpeg", "image/png", "image/jpg", "image/gif"];
+        if (!validImageTypes.includes(file.type)) {
+          alert("Please select a valid image file (JPEG, PNG, JPG, GIF)");
+          this.value = "";
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          imagePreview.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+  });
+
+  $(window).on("load", function() {
+    if (feather) {
+      feather.replace({
+        width: 14,
+        height: 14
+      });
+    }
+  });
+</script>

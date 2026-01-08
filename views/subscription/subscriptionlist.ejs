@@ -1,0 +1,231 @@
+<style>
+  .card-datatable {
+    padding: 20px;
+  }
+
+  button.swal2-confirm.btn.btn-primary {
+    margin-right: 12px !important;
+  }
+</style>
+<section class="app-user-list">
+
+  <div class="card">
+    <!-- <div class="card-header d-flex justify-content-end">
+      <a href="/admin/subscriptionpage" class="btn btn-primary" role="button">Add</a>
+    </div> -->
+
+    <div class="card-datatable table-responsive pt-0">
+      <table id="myTable" class="user-list-table table">
+        <thead class="table-light">
+          <tr>
+            <th>Sr.no</th>
+            <th>User Name</th>
+            <th>Subscription Price</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+             <!-- <th>Action</th> -->
+
+          </tr>
+        </thead>
+        <tbody>
+          <% data.forEach((item, i) => { %>
+          <tr data-id="<%= item.id %>">
+            <td><%= i + 1 %></td>   
+            <!-- hloooooooooooooooooooo -->
+
+            <td><%= item?.user?.name || 'No title' %></td>
+            <td><%= item?.subcription_price || 'No price' %></td>
+           <td><%= item?.start_date || 'No Date' %></td>
+            <td><%= item?.end_date || 'No Date' %></td>
+
+            <!-- <td>
+          <a href="/admin/subscriptionview/<%= item.id %>" class="btn btn-primary"><i class="me-80" data-feather="eye"></i></a>
+          <a href="#" onclick="deleteUser('<%= item.id %>', event)" class="btn btn-danger"><i class="me-80" data-feather="trash"></i></a>
+
+            </td> -->
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+
+      <div class="d-flex justify-content-end pt-4">
+        <nav aria-label="Page navigation example">
+          <ul class="pagination">
+            <!-- Previous button -->
+            <% if (currentPage > 1) { %>
+            <li class="page-item">
+              <a class="page-link" href="/admin/subscriptionlist?page=<%= currentPage - 1 %>&limit=<%= limit %>">
+                Previous
+              </a>
+            </li>
+            <% } else { %>
+            <li class="page-item disabled">
+              <a class="page-link" href="#">Previous</a>
+            </li>
+            <% } %>
+
+            <!-- Page numbers -->
+            <% for (let i = 1; i <= totalPages; i++) { %>
+            <li class="page-item <%= (i === currentPage) ? 'active' : '' %>">
+              <a class="page-link" href="/admin/subscriptionlist?page=<%= i %>&limit=<%= limit %>">
+                <%= i %>
+              </a>
+            </li>
+            <% } %>
+
+            <!-- Next button -->
+            <% if (currentPage < totalPages) { %>
+            <li class="page-item">
+              <a class="page-link" href="/admin/subscriptionlist?page=<%= currentPage + 1 %>&limit=<%= limit %>">
+                Next
+              </a>
+            </li>
+            <% } else { %>
+            <li class="page-item disabled">
+              <a class="page-link" href="#">Next</a>
+            </li>
+            <% } %>
+          </ul>
+        </nav>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- list section end -->
+</section>
+
+
+<!-- BEGIN: Page JS-->
+<script src="../../../app-assets/js/scripts/pages/dashboard-ecommerce.js"></script>
+<!-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+      <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script> -->
+<!-- END: Page JS-->
+
+
+<script>
+  $(window).on("load", function() {
+    if (feather) {
+      feather.replace({
+        width: 14,
+        height: 14,
+      });
+    }
+  });
+
+  $(document).ready(function() {
+    $(document).ready(function() {
+      // Search functionality
+      $('#searchInput').on('keyup', function() {
+        let value = $(this).val().toLowerCase();
+        $('#myTable tbody tr').filter(function() {
+          $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1);
+        });
+      });
+      $(document).on("click", ".status-toggle", function() {
+        let button = $(this);
+        let userId = button.attr("data-id");
+        let currentStatus = button.attr("data-status");
+        let newStatus = currentStatus === "1" ? "0" : "1";
+
+        $.ajax({
+          method: "POST",
+          url: "/admin/status",
+          data: {
+            id: userId,
+            status: newStatus,
+          },
+          success: function(response) {
+            if (response.success) {
+              if (newStatus === "1") {
+                button
+                  .text("Active")
+                  .removeClass("btn-danger")
+                  .addClass("btn-success");
+              } else {
+                button
+                  .text("Inactive")
+                  .removeClass("btn-success")
+                  .addClass("btn-danger");
+              }
+              button.attr("data-status", newStatus);
+              toastr.success("Status updated successfully.");
+            } else {
+              toastr.error("Status change failed.");
+            }
+          },
+          error: function() {
+            toastr.error("An error occurred while changing the status.");
+          },
+        });
+      });
+    });
+  });
+
+  function deleteUser(user_id, event) {
+    event.preventDefault();
+
+    const swalWithBootstrapButtons = Swal.mixin({
+      customClass: {
+        confirmButton: "btn btn-primary",
+        cancelButton: "btn btn-danger",
+      },
+      buttonsStyling: false,
+    });
+
+    swalWithBootstrapButtons
+      .fire({
+        title: "Are you sure?",
+        text: "You won't be able to revert this!",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonText: "Yes, delete it!",
+        cancelButtonText: "No, cancel!",
+        reverseButtons: false,
+      })
+      .then((result) => {
+        if (result.isConfirmed) {
+          $.ajax({
+            type: "POST",
+            url: `/admin/subscriptiondelete/${user_id}`,
+            data: {
+              id: user_id,
+            },
+            success: function(response) {
+              if (response.success) {
+                swalWithBootstrapButtons
+                  .fire({
+                    title: "Deleted!",
+                    text: "The subscription has been deleted.",
+                    icon: "success",
+                  })
+                  .then(() => {
+                    location.reload();
+                  });
+
+              } else {
+                swalWithBootstrapButtons.fire({
+                  title: "Error!",
+                  text: "Something went wrong.",
+                  icon: "error",
+                });
+              }
+            },
+            error: function() {
+              swalWithBootstrapButtons.fire({
+                title: "Error!",
+                text: "An error occurred while deleting the subscription",
+                icon: "error",
+              });
+            },
+          });
+        } else if (result.dismiss === Swal.DismissReason.cancel) {
+          swalWithBootstrapButtons.fire({
+            title: "Cancelled",
+            text: "The subscription is safe :)",
+            icon: "error",
+          });
+        }
+      });
+  }
+</script>

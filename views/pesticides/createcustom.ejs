@@ -1,0 +1,98 @@
+<div class="card shadow rounded-3 mt-4">
+  <div class="card-body">
+    <form method="POST" action="/admin/createcustompost">
+
+
+
+      <!-- Fertilizer Name Dropdown -->
+      <div class="col-md-6 mb-3">
+        <label for="pesticide_name" class="form-label">Fertilizer Name</label>
+        <select id="pesticide_name" name="pesticide_name" class="form-control" required>
+          <option value="">-- Select Fertilizer --</option>
+          <% shopifyPesticides.forEach(p => { %>
+          <option value="<%= p.product_title %>" data-id="<%= p.product_id %>" data-variant="<%= p.variant_id %>" <%= pesticide?.pesticide_name === p.product_title ? 'selected' : '' %>>
+            <%= p.product_title %> (<%= p.variant_title %>)
+          </option>
+          <% }) %>
+          <option value="No Pesticide" data-id="0" data-variant="0" <%= pesticide?.pesticide_name === "No Pesticide" ? 'selected' : '' %>>No Pesticide</option>
+        </select>
+      </div>
+
+      <!-- Hidden Fields -->
+<input type="hidden" id="pesticide_id" name="pesticide_id" value="<%= pesticide?.pesticide_id || 0 %>">
+<input type="hidden" id="variant_id" name="variant_id" value="<%= pesticide?.varient_id || 0 %>">
+
+<!-- short name -->
+      <div class="col-md-4 mb-3">
+        <label for="pesticide_name_short" class="form-label">Fertilizer Short Name</label>
+        <input type="text" id="pesticide_name_short" name="pesticide_name_short" class="form-control" value="<%= pesticide?.pesticide_name_short ?? '' %>">
+      </div>
+
+      <!-- Nitrogen -->
+      <div class="col-md-4 mb-3">
+        <label for="nitrogen" class="form-label">Nitrogen(%)</label>
+        <input type="number" id="nitrogen" name="nitrogen" class="form-control" value="<%= pesticide?.nitrogen ?? '' %>">
+      </div>
+
+      <!-- Phosphorus -->
+      <div class="col-md-4 mb-3">
+        <label for="phosphorus" class="form-label">Phosphorus(%)</label>
+        <input type="number" id="phosphorus" name="phosphorus" class="form-control" value="<%= pesticide?.phosphorus ?? '' %>">
+      </div>
+
+      <!-- Cadmium -->
+      <div class="col-md-4 mb-3">
+        <label for="cadmium" class="form-label">Potassium(%)</label>
+        <input type="number" id="cadmium" name="cadmium" class="form-control" value="<%= pesticide?.cadmium ?? '' %>">
+      </div>
+
+       <!-- Cadmium -->
+      <div class="col-md-4 mb-3">
+        <label for="cadmium" class="form-label">Quantity per m² (g/m²)</label>
+        <input type="number" id="quantity_per_sqm" name="quantity_per_sqm" class="form-control" value="<%= pesticide?.quantity_per_sqm ?? '' %>">
+      </div>
+
+      <div class="d-flex justify-content-between mt-4">
+        <a href="/admin/customlist %>" class="btn btn-secondary">Back</a>
+        <button type="submit" class="btn btn-success">Submit</button>
+      </div>
+    </form>
+
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const pesticideDropdown = document.getElementById("pesticide_name");
+    const nitrogenField = document.getElementById("nitrogen");
+    const phosphorusField = document.getElementById("phosphorus");
+    const cadmiumField = document.getElementById("cadmium");
+
+    pesticideDropdown.addEventListener("change", () => {
+      if (pesticideDropdown.value === "No Pesticide") {
+        quantityField.value = 0;
+        nitrogenField.value = 0;
+        phosphorusField.value = 0;
+        cadmiumField.value = 0;
+      }
+    });
+  });
+</script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const pesticideDropdown = document.getElementById("pesticide_name");
+    const pesticideIdField = document.getElementById("pesticide_id");
+    const variantIdField = document.getElementById("variant_id");
+
+    pesticideDropdown.addEventListener("change", () => {
+      const selectedOption = pesticideDropdown.options[pesticideDropdown.selectedIndex];
+      pesticideIdField.value = selectedOption.dataset.id || 0;
+      variantIdField.value = selectedOption.dataset.variant || 0;
+    });
+
+    pesticideDropdown.dispatchEvent(new Event('change'));
+  });
+</script>

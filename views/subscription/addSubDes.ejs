@@ -1,0 +1,33 @@
+<div class="card shadow rounded-3">
+  <div class="card-body">
+    <form method="POST" action="/admin/subscriptionDesadd">
+      <div class="row">
+        <!-- Title -->
+        <div class="col-md-6 mb-3">
+          <label for="title" class="form-label">Title</label>
+          <input type="text" id="title" name="title" class="form-control" required>
+        </div>
+
+        <!-- Description -->
+        <div class="col-12 mb-3">
+          <label for="description" class="form-label">Description</label>
+          <textarea id="description" name="description" rows="4" class="form-control" required></textarea>
+        </div>
+      </div>
+
+      <!-- Buttons -->
+      <div class="d-flex justify-content-between mt-4">
+        <a href="/admin/subscriptionPlan" class="btn btn-secondary">Back</a>
+        <button type="submit" class="btn btn-success">Submit</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  $(window).on("load", function() {
+    if (typeof feather !== "undefined") {
+      feather.replace({ width: 14, height: 14 });
+    }
+  });
+</script>

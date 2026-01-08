@@ -1,0 +1,158 @@
+<style>
+  .card-datatable {
+    padding: 20px;
+  }
+  button.swal2-confirm.btn.btn-primary {
+    margin-right: 12px !important;
+  }
+</style>
+
+<section class="app-user-list">
+  <div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <div>
+      <a href="/admin/questionsadd" class="right-button btn btn-md mb-1 btn-primary d-inline-block">Add</a>
+
+      </div>
+      <form action="/admin/questionslist" method="GET">
+            <label for="searchInput">Search</label>
+            <input type="search" id="searchInput" name="search" value="">
+            <button type="submit" class="btn btn-primary waves-effect waves-float waves-light">Search</button>
+          </form>
+    </div>
+    <div class="content-header justify-content-start text-start">
+      <h3 class="card-title mb-0"></h3>
+    </div>
+
+    <div class="card-datatable table-responsive pt-0">
+      <table id="myTable" class="user-list-table table">
+        <thead class="table-light">
+          <tr>
+            <th>Sr.no</th>
+            <th>Questions (EN)</th>
+            <th>Questions (DE)</th>
+            <th class="text-center">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (listing.length > 0) { %>
+            <% listing.forEach((item, i) => { %>
+              <tr>
+                <td><%= (currentPage - 1) * limit + i + 1 %></td>
+                <td><%= item.question_en || '' %></td>
+                <td><%= item.question_de || '' %></td>
+         
+                <td class="text-center">
+                  <a href="/admin/questionsview/<%= item.id %>" class="btn btn-primary">
+                    <i data-feather="eye"></i>
+                  </a>
+                  <a href="/admin/questionsEdit/<%= item.id %>" class="btn btn-primary">
+                    <i data-feather="edit"></i>
+                  </a>
+                  <a href="#" onclick="deleteUser('<%= item.id %>', event)" class="btn btn-danger">
+                    <i data-feather="trash"></i>
+                  </a>
+                </td>
+              </tr>
+            <% }) %>
+          <% } else { %>
+            <tr>
+              <td colspan="5" class="text-center">No data found</td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+
+      <div class="d-flex justify-content-end pt-3">
+        <nav>
+          <ul class="pagination">
+            <% if (currentPage > 1) { %>
+              <li class="page-item">
+                <a class="page-link" href="/admin/questionslist?page=<%= currentPage - 1 %>&limit=<%= limit %>">Previous</a>
+              </li>
+            <% } else { %>
+              <li class="page-item disabled"><a class="page-link" href="#">Previous</a></li>
+            <% } %>
+
+            <% for (let i = 1; i <= totalPages; i++) { %>
+              <li class="page-item <%= i === currentPage ? 'active' : '' %>">
+                <a class="page-link" href="/admin/questionslist?page=<%= i %>&limit=<%= limit %>"><%= i %></a>
+              </li>
+            <% } %>
+
+            <% if (currentPage < totalPages) { %>
+              <li class="page-item">
+                <a class="page-link" href="/admin/questionslist?page=<%= currentPage + 1 %>&limit=<%= limit %>">Next</a>
+              </li>
+            <% } else { %>
+              <li class="page-item disabled"><a class="page-link" href="#">Next</a></li>
+            <% } %>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+  function deleteUser(user_id, event) {
+    event.preventDefault();
+
+    const swalWithBootstrapButtons = Swal.mixin({
+      customClass: {
+        confirmButton: "btn btn-primary",
+        cancelButton: "btn btn-danger",
+      },
+      buttonsStyling: false,
+    });
+
+    swalWithBootstrapButtons.fire({
+      title: "Are you sure?",
+      text: "You won't be able to revert this!",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonText: "Yes, delete it!",
+      cancelButtonText: "No, cancel!",
+    }).then((result) => {
+      if (result.isConfirmed) {
+        $.ajax({
+          type: "POST",
+          url: "/admin/questionsdelete",
+          data: {
+            id: user_id
+          },
+          success: function(response) {
+            if (response.success) {
+              swalWithBootstrapButtons.fire(
+                "Deleted!",
+                "The entry has been deleted.",
+                "success"
+              ).then(() => location.reload());
+            } else {
+              swalWithBootstrapButtons.fire(
+                "Error!",
+                response.message || "Something went wrong.",
+                "error"
+              );
+            }
+          },
+          error: function() {
+            swalWithBootstrapButtons.fire(
+              "Error!",
+              "Server error occurred.",
+              "error"
+            );
+          },
+        });
+      } else {
+        swalWithBootstrapButtons.fire(
+          "Cancelled",
+          "The question entry is safe.",
+          "error"
+        );
+      }
+    });
+  }
+</script>
+

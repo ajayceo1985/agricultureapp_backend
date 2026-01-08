@@ -1,0 +1,67 @@
+
+<div class="card shadow rounded-3 mt-4">
+  <div class="card-body">
+    <form>
+      <div class="row">
+        <!-- ID -->
+        <div class="col-md-6 mb-3">
+          <label class="form-label">ID</label>
+          <input type="text" class="form-control" readonly value="<%= pesticide.id %>">
+        </div>
+
+        <!-- Suggestion ID -->
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Suggestion ID</label>
+          <input type="text" class="form-control" readonly value="<%= pesticide.suggestion_id %>">
+        </div>
+
+        <!-- Month -->
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Month</label>
+          <input type="text" class="form-control" readonly value="<%= pesticide.month || '—' %>">
+        </div>
+
+        <!-- Pesticide ID -->
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Fertilizer ID (Shopify)</label>
+          <input type="text" class="form-control" readonly value="<%= pesticide.pesticide_id %>">
+        </div>
+
+        <!-- Pesticide Name -->
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Fertilizer Name</label>
+          <input type="text" class="form-control" readonly value="<%= pesticide.pesticide_name || '—' %>">
+        </div>
+
+        <!-- Quantity per Sqm -->
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Quantity (per sqm)</label>
+          <input type="text" class="form-control" readonly value="<%= pesticide.quantity_per_sqm ?? '—' %>">
+        </div>
+
+        <!-- Nitrogen -->
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Nitrogen (%)</label>
+          <input type="text" class="form-control" readonly value="<%= pesticide.nitrogen ?? '—' %>">
+        </div>
+
+        <!-- Phosphorus -->
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Phosphorus (%)</label>
+          <input type="text" class="form-control" readonly value="<%= pesticide.phosphorus ?? '—' %>">
+        </div>
+
+        <!-- Cadmium -->
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Potassium (%)</label>
+          <input type="text" class="form-control" readonly value="<%= pesticide.cadmium ?? '—' %>">
+        </div>
+      </div>
+
+      <div class="d-flex justify-content-between mt-4">
+        <a href="/admin/pesticidelist" class="btn btn-secondary">Back</a>
+      </div>
+    </form>
+  </div>
+</div>
+

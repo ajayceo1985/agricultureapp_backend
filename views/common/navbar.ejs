@@ -1,0 +1,96 @@
+<style>
+  button.swal2-confirm.btn.btn-success {
+    margin-right: 12px;
+}
+</style>
+
+
+<% if (typeof success !== 'undefined' && success.length > 0) { %>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      Swal.fire({
+        title: "Success!",
+        text: "<%= success[0] %>",
+        icon: "success",
+        confirmButtonText: "OK",
+        customClass: {
+          confirmButton: "btn btn-primary",
+        },
+        buttonsStyling: false,
+      });
+    });
+    
+  </script>
+<% } %>
+<nav class="header-navbar navbar navbar-expand-lg align-items-center floating-nav navbar-light navbar-shadow container-xxl">
+  <div class="navbar-container d-flex content">
+    <div class="navbar-container d-xl-flex d-none" style="font-size: x-large; color: #28a745">
+      <b><%= typeof title !== 'undefined' ? title : 'Dashboard' %></b>
+    </div>
+    <ul class="nav navbar-nav align-items-center ms-auto">
+      <li class="nav-item dropdown dropdown-user">
+        <a class="nav-link dropdown-toggle dropdown-user-link" id="dropdown-user" href="#" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <div class="d-flex align-items-center">
+            <div class="user-info">
+              <h4 class="user-name fw-bolder me-2" style="color: #28a745; font-size: 1.5rem">
+                <%- session.name %>
+              </h4>
+            </div>
+            <img class="round" src="/images/<%- session.image %>" alt="image" height="40" width="40" />
+          </div>
+        </a>
+        <div class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdown-user">
+          <a class="dropdown-item" href="/admin/profile"><i class="me-50" data-feather="user"></i> Profile</a>
+          <a class="dropdown-item" href="/admin/password"><i class="me-50" data-feather="lock"></i> Password</a>
+          <a class="dropdown-item" href="#" id="logout-link"><i class="me-50" data-feather="power"></i> Logout</a>
+        </div>
+      </li>
+    </ul>
+  </div>
+</nav>
+<script>
+  
+document.addEventListener("DOMContentLoaded", function () {
+  const swalWithBootstrapButtons = Swal.mixin({
+    customClass: {
+      confirmButton: "btn btn-success ",
+      cancelButton: "btn btn-danger",
+    },
+    buttonsStyling: false,
+  });
+
+  document.getElementById("logout-link").addEventListener("click", function (event) {
+    event.preventDefault();
+    swalWithBootstrapButtons
+      .fire({
+        title: "Are you sure?",
+        text: "You won't be able to revert this!",
+        icon: "info",
+        showCancelButton: true,
+        confirmButtonText: "Yes, log me out!",
+        cancelButtonText: "No, cancel!",
+        reverseButtons: false,
+      })
+      .then((result) => {
+        if (result.isConfirmed) {
+         Swal.fire({
+            title: "Success!",
+            text: "Logout successfully",
+            icon: "success",
+          })
+       .then(()=>{
+          window.location.href = "/admin/logout";
+
+          })
+        } else if (result.dismiss === Swal.DismissReason.cancel) {
+          swalWithBootstrapButtons.fire({
+            title: "Cancelled",
+            text: "You are still logged in.",
+            icon: "error",
+          });
+        }
+      });
+  });
+});
+
+</script>

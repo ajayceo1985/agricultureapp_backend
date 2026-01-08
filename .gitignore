@@ -1,0 +1,4 @@
+config/config.json
+public/images
+.env
+node_modules

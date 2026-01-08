@@ -1,0 +1,143 @@
+<style>
+  .card-datatable {
+    padding: 20px;
+  }
+  button.swal2-confirm.btn.btn-primary {
+    margin-right: 12px !important;
+  }
+</style>
+
+<section class="app-user-list">
+  <div class="card">
+    <div class="card-header d-flex justify-content-end">
+      <!-- Search Form -->
+   <form action="/admin/deleted_account" method="GET">
+            <label for="searchInput">Search</label>
+            <input type="search" id="searchInput" name="search" value="">
+            <button type="submit" class="btn btn-primary waves-effect waves-float waves-light">Search</button>
+          </form>
+    </div>
+
+    <div class="card-datatable table-responsive pt-0">
+    <table id="myTable" class="user-list-table table">
+  <thead class="table-light">
+    <tr>
+      <th>Sr.no</th>
+      <th>Image</th>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Location</th>
+      <th class="text-center">Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% if (data.length === 0) { %>
+      <tr><td colspan="6" class="text-center">No data found</td></tr>
+    <% } else { %>
+      <% data.forEach((item, i) => { %>
+        <tr>
+          <td><%= i + 1 %></td>
+          <td>
+            <img src="/images/<%= item.image %>" alt="Image"
+                 style="width: 50px; height: 50px; object-fit: cover; border-radius: 10px;" />
+          </td>
+          <td><%= item.name || 'No Name' %></td>
+          <td><%= item.email || 'No Email' %></td>
+          <td><%= item.location || 'No location' %></td>
+          <td class="text-center">
+            <!-- View -->
+            <a href="/admin/deleteview/<%= item.id %>" class="btn btn-primary">
+              <i data-feather="eye"></i>
+            </a>
+            <!-- Recover -->
+            <button type="button" class="btn btn-success recover-user" data-id="<%= item.id %>">
+              <i data-feather="refresh-ccw"></i>
+            </button>
+          </td>
+        </tr>
+      <% }) %>
+    <% } %>
+  </tbody>
+</table>
+
+
+      <!-- Pagination -->
+      <div class="d-flex justify-content-end pt-4">
+        <nav aria-label="Page navigation example">
+          <ul class="pagination">
+            <% if (currentPage > 1) { %>
+              <li class="page-item">
+                <a class="page-link" href="/admin/deleted_account?page=<%= currentPage - 1 %>&limit=<%= limit %>&search=<%= searchQuery || '' %>">
+                  Previous
+                </a>
+              </li>
+            <% } else { %>
+              <li class="page-item disabled"><a class="page-link" href="#">Previous</a></li>
+            <% } %>
+
+            <% for (let i = 1; i <= totalPages; i++) { %>
+              <li class="page-item <%= i === currentPage ? 'active' : '' %>">
+                <a class="page-link" href="/admin/deleted_account?page=<%= i %>&limit=<%= limit %>&search=<%= searchQuery || '' %>">
+                  <%= i %>
+                </a>
+              </li>
+            <% } %>
+
+            <% if (currentPage < totalPages) { %>
+              <li class="page-item">
+                <a class="page-link" href="/admin/deleted_account?page=<%= currentPage + 1 %>&limit=<%= limit %>&search=<%= searchQuery || '' %>">
+                  Next
+                </a>
+              </li>
+            <% } else { %>
+              <li class="page-item disabled"><a class="page-link" href="#">Next</a></li>
+            <% } %>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="../../../app-assets/js/scripts/pages/dashboard-ecommerce.js"></script>
+
+<script>
+  $(window).on("load", function () {
+    if (feather) {
+      feather.replace({ width: 14, height: 14 });
+    }
+  });
+</script>
+<script>
+  $(document).ready(function () {
+    $('.recover-user').click(function () {
+      const userId = $(this).data('id');
+
+      Swal.fire({
+        title: 'Are you sure?',
+        text: 'You want to recover this user?',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes, recover!',
+        cancelButtonText: 'Cancel',
+        reverseButtons: true
+      }).then((result) => {
+        if (result.isConfirmed) {
+          // POST request using jQuery
+          $.post(`/admin/deleterecover/${userId}`, function (response) {
+            if (response.success) {
+              Swal.fire('Recovered!', response.message, 'success').then(() => {
+                location.reload();
+              });
+            } else {
+              Swal.fire('Error!', response.message, 'error');
+            }
+          }).fail(function () {
+            Swal.fire('Failed!', 'Something went wrong.', 'error');
+          });
+        }
+      });
+    });
+  });
+</script>
+

@@ -1,0 +1,49 @@
+<div class="card shadow rounded-3">
+    <div class="card-body">
+      <form class="contact-form" method="POST" action="/admin/contactus/submit">
+        <div class="row">
+          <div class="col-4 mb-1">
+            <label class="form-label">Name</label>
+            <input type="text" name="name" class="form-control"  value="<%= contactData?.name || '' %>" readonly/>
+          </div>
+          <div class="col-4 mb-1">
+            <label class="form-label">Email</label>
+            <input type="email" name="email" class="form-control"  value="<%= contactData?.email || '' %>"readonly />
+          </div>
+        
+          <div class="col-12 mb-1">
+            <label class="form-label">Message</label>
+            <textarea name="message" readonly class="form-control" rows="4" ><%= contactData?.message || '' %></textarea>
+          </div>
+  
+        
+        </div>
+  
+        <div class="d-flex justify-content-center pt-2">
+          <a href="/admin/contactUs" class="btn btn-brown">Back</a>
+        </div>
+        
+        <style>
+          .btn-brown {
+            background-color: #A67C52;
+            border-color:   #A67C52;
+            color:          #fff;
+          }
+          .btn-brown:hover {
+            background-color: #8F673F;
+            border-color:     #8F673F;
+          }
+        </style>
+        
+      </form>
+    </div>
+  </div>
+  
+  <script>
+    $(window).on("load", function () {
+      if (typeof feather !== "undefined") {
+        feather.replace({ width: 14, height: 14 });
+      }
+    });
+  </script>
+  

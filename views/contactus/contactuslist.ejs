@@ -1,0 +1,158 @@
+<style>
+  .card-datatable {
+    padding: 20px;
+  }
+
+  button.swal2-confirm.btn.btn-primary {
+    margin-right: 12px !important;
+  }
+</style>
+
+<section class="app-user-list">
+  <div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <h4></h4>
+      <form action="/admin/contactlist" method="GET">
+        <label for="searchInput">Search</label>
+        <input type="search" id="searchInput" name="search" value="">
+        <button type="submit" class="btn btn-primary waves-effect waves-float waves-light">Search</button>
+      </form>
+    </div>
+
+    <div class="card-datatable table-responsive pt-0">
+      <table id="myTable" class="user-list-table table">
+        <thead class="table-light">
+          <tr>
+            <th>Sr.no</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Message</th>
+            <th class="text-center">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (contactData.length > 0) { %>
+          <% contactData.forEach((item, i) => { %>
+          <tr>
+            <td><%= i + 1 %></td>
+            <td><%= item.name || 'No Name' %></td>
+            <td><%= item.email || 'No Email' %></td>
+            <td><%= item.message ? item.message.substring(0, 20) + '...' : 'No Message' %></td>
+            <td class="text-center">
+              <a href="/admin/contactUsView/<%= item.id %>" class="btn btn-primary">
+                <i data-feather="eye"></i>
+              </a>
+              <button onclick="deleteUsers('<%= item.id %>')" class="btn btn-outline-danger btn-sm">
+                <i data-feather="trash"></i>
+              </button>
+              <!-- <a href="#" onclick="deleteUser('<%= item.id %>', event)" class="btn btn-danger">
+                    <i data-feather="trash"></i>
+                  </a> -->
+            </td>
+          </tr>
+          <% }) %>
+          <% } else { %>
+          <tr>
+            <td colspan="5" class="text-center">No data found</td>
+          </tr>
+          <% } %>
+        </tbody>
+      </table>
+
+
+    </div>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+  $(window).on("load", function() {
+    if (feather) {
+      feather.replace({
+        width: 14,
+        height: 14
+      });
+    }
+  });
+
+  function deleteUsers(id) {
+    Swal.fire({
+      title: "Are you sure?",
+      text: "You won't be able to revert this!",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#3085d6",
+      cancelButtonColor: "#d33",
+      confirmButtonText: "Yes, delete it!",
+    }).then((result) => {
+      if (result.isConfirmed) {
+        $.ajax({
+          url: "/admin/deleteContactUs/" + id,
+          method: "POST",
+          success: function(res) {
+            if (res.success) {
+              Swal.fire({
+                title: "Deleted!",
+                text: res.message,
+                icon: "success",
+              }).then(() => {
+                window.location.reload();
+              });
+            } else {
+              Swal.fire("Error!", res.message || "Something went wrong.", "error");
+            }
+          },
+          error: function() {
+            Swal.fire("Error!", "Server error occurred.", "error");
+          }
+        });
+
+      }
+    });
+  }
+
+  // function deleteUser(user_id, event) {
+  //   event.preventDefault();
+
+  //   const swalWithBootstrapButtons = Swal.mixin({
+  //     customClass: {
+  //       confirmButton: "btn btn-primary",
+  //       cancelButton: "btn btn-danger",
+  //     },
+  //     buttonsStyling: false,
+  //   });
+
+  //   swalWithBootstrapButtons.fire({
+  //     title: "Are you sure?",
+  //     text: "You won't be able to revert this!",
+  //     icon: "warning",
+  //     showCancelButton: true,
+  //     confirmButtonText: "Yes, delete it!",
+  //     cancelButtonText: "No, cancel!",
+  //   }).then((result) => {
+  //     if (result.isConfirmed) {
+  //       $.ajax({
+  //         type: "GET",
+  //         url: `/admin/deleteContactUs`+ id,
+  //         data: { id: user_id },
+  //         success: function (response) {
+  //           if (response.success) {
+  //             swalWithBootstrapButtons.fire({
+  //               title: "Deleted!",
+  //               text: "The entry has been deleted.",
+  //               icon: "success",
+  //             }).then(() => location.reload());
+  //           } else {
+  //             swalWithBootstrapButtons.fire("Error!", "Something went wrong.", "error");
+  //           }
+  //         },
+  //         error: function () {
+  //           swalWithBootstrapButtons.fire("Error!", "Server error occurred.", "error");
+  //         },
+  //       });
+  //     } else {
+  //       swalWithBootstrapButtons.fire("Cancelled", "The contact entry is safe.", "error");
+  //     }
+  //   });
+  // }
+</script>

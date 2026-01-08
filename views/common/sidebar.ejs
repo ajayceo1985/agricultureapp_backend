@@ -1,0 +1,171 @@
+<div class="main-menu menu-fixed menu-light menu-accordion menu-shadow" data-scroll-to-active="true">
+  <div class="navbar-header">
+    <ul class="nav navbar-nav flex-row">
+      <li class="nav-item m-auto">
+        <a class="navbar-brand" href="#">
+          <span class="brand-logo">
+            <img src="/app-assets/images/logo/Group 50655 (1).png" alt="Delay Pay Logo" class="logo-img" id="main-logo">
+          </span>
+        </a>
+      </li>
+
+      <li class="nav-item nav-toggle">
+        <a class="nav-link modern-nav-toggle pe-0" data-bs-toggle="collapse" href="#">
+          <i class="d-block d-xl-none text-primary toggle-icon font-medium-4" data-feather="x"></i>
+          <i class="d-none d-xl-block collapse-toggle-icon font-medium-4 text-primary" data-feather="disc" data-ticon="disc"></i>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+
+  <div class="main-menu-content">
+    <ul class="navigation navigation-main" id="main-menu-navigation" data-menu="menu-navigation">
+      <li class="nav-item <%= ['Dashboard'].includes(title) ? 'active' : '' %>">
+        <a class="d-flex align-items-center" href="/admin/dashboard">
+          <i data-feather="home"></i><span class="menu-title text-truncate">Dashboard</span>
+        </a>
+      </li>
+
+      <li class="nav-item <%= ['Users','User Detail'].includes(title) ? 'active' : '' %>">
+        <a class="d-flex align-items-center" href="/admin/userlist">
+          <i data-feather="users"></i><span class="menu-title text-truncate">Users</span>
+        </a>
+      </li>
+
+      <li class="nav-item <%= ['Content List','Content','View Content'].includes(title) ? 'active' : '' %>">
+        <a class="d-flex align-items-center" href="/admin/contantlist">
+          <i data-feather="home"></i><span class="menu-title text-truncate">Content Home</span>
+        </a>
+      </li>
+
+      <li class="nav-item <%= ['Questions','Questions Add'].includes(title) ? 'active' : '' %>">
+        <a class="d-flex align-items-center" href="/admin/questionslist">
+          <i data-feather="help-circle"></i><span class="menu-title text-truncate">Question</span>
+        </a>
+      </li>
+
+       <li class="nav-item <%= ['Suggetions List','Suggestions Edit','Suggestions Add'].includes(title) ? 'active' : '' %>">
+        <a class="d-flex align-items-center" href="/admin/customlist">
+          <i data-feather="message-square"></i><span class="menu-title text-truncate">Fertilizer Database</span>
+        </a>
+      </li>
+
+      <li class="nav-item <%= ['Suggetions List','Suggestions Edit','Suggestions Add'].includes(title) ? 'active' : '' %>">
+        <a class="d-flex align-items-center" href="/admin/pesticidelist">
+          <i data-feather="message-square"></i><span class="menu-title text-truncate">Fertilizer Suggestion</span>
+        </a>
+      </li>
+
+
+      <li class="nav-item <%= ['Suggetions List','Suggestions Edit','Suggestions Add','Suggestions View'].includes(title) ? 'active' : '' %>">
+        <a class="d-flex align-items-center" href="/admin/suggestionlist">
+          <i data-feather="message-square"></i><span class="menu-title text-truncate">Suggestion</span>
+        </a>
+      </li>
+
+      <!-- <li class="nav-item <%= ['New Letter Subscribe'].includes(title) ? 'active' : '' %>">
+        <a class="d-flex align-items-center" href="/admin/newslatter">
+          <i data-feather="mail"></i><span class="menu-title text-truncate">News Letter</span>
+        </a>
+      </li> -->
+
+      <li class="nav-item <%= ['Lawn Details'].includes(title) ? 'active' : '' %>">
+        <a class="d-flex align-items-center" href="/admin/lawdetails">
+          <i data-feather="aperture"></i><span class="menu-title text-truncate">Lawn Details</span>
+        </a>
+      </li>
+
+      <li class="nav-item <%= ['Subscription List','Add Subscription Plan'].includes(title) ? 'active' : '' %>">
+        <a class="d-flex align-items-center" href="/admin/subscriptionlist">
+          <i data-feather="file-text"></i><span class="menu-title text-truncate">Subscribed Users</span>
+        </a>
+      </li>
+      <li class="nav-item <%= ['Description List','Descriptions'].includes(title) ? 'active' : '' %>">
+        <a class="d-flex align-items-center" href="/admin/subscriptionPlan">
+          <i data-feather="file-text"></i><span class="menu-title text-truncate">Descriptions</span>
+        </a>
+      </li>
+
+      <li class="nav-item <%= ['Deleted Users','Delete Detail'].includes(title) ? 'active' : '' %>">
+        <a class="d-flex align-items-center" href="/admin/deleted_account">
+          <i data-feather="trash-2"></i><span class="menu-title text-truncate">Deleted Account</span>
+        </a>
+      </li>
+
+       <li class="nav-item <%= ['Contact Us','Contact View'].includes(title) ? 'active' : '' %>">
+        <a class="d-flex align-items-center" href="/admin/contactUs">
+          <i data-feather="lock"></i><span class="menu-title text-truncate">Contact Us</span>
+        </a>
+      </li>
+
+      <li class="nav-item <%= ['Premium Description'].includes(title) ? 'active' : '' %>">
+        <a class="d-flex align-items-center" href="/admin/premium">
+          <i data-feather="lock"></i><span class="menu-title text-truncate">Premium Description</span>
+        </a>
+      </li>
+
+      <li class="nav-item <%= ['Privacy Policy'].includes(title) ? 'active' : '' %>">
+        <a class="d-flex align-items-center" href="/admin/privacypolicy">
+          <i data-feather="lock"></i><span class="menu-title text-truncate">Privacy Policy</span>
+        </a>
+      </li>
+
+      <li class="nav-item <%= ['Terms & Conditions'].includes(title) ? 'active' : '' %>">
+        <a class="d-flex align-items-center" href="/admin/term&conditions">
+          <i data-feather="help-circle"></i><span class="menu-title text-truncate">Terms & Conditions</span>
+        </a>
+      </li>
+
+      <li class="nav-item <%= ['About Us'].includes(title) ? 'active' : '' %>">
+        <a class="d-flex align-items-center" href="/admin/aboutus">
+          <i data-feather="globe"></i><span class="menu-title text-truncate">About Us</span>
+        </a>
+      </li>+
+    </ul>
+  </div>
+</div>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const path = window.location.pathname;
+    const menuItems = document.querySelectorAll('.navigation-main .nav-item a');
+    const logoImg = document.getElementById("main-logo");
+    const sidebar = document.querySelector(".main-menu");
+    const toggleIcon = document.querySelector(".modern-nav-toggle");
+
+    menuItems.forEach(item => {
+      if (item.getAttribute('href') === path) {
+        item.closest('.nav-item').classList.add('active');
+      }
+    });
+
+    if (typeof feather !== "undefined") {
+      feather.replace();
+    }
+
+    const isCollapsed = localStorage.getItem("sidebar-collapsed") === "true";
+
+    if (isCollapsed) {
+      document.body.classList.add("menu-collapsed");
+      logoImg.src = "/app-assets/images/logo/New Project.png";
+    } else {
+      document.body.classList.remove("menu-collapsed");
+      logoImg.src = "/app-assets/images/logo/Group 50655 (1).png";
+    }
+
+    toggleIcon.addEventListener("click", function () {
+      const collapsedNow = document.body.classList.contains("menu-collapsed");
+      const willBeCollapsed = !collapsedNow;
+
+      if (willBeCollapsed) {
+        document.body.classList.add("menu-collapsed");
+        logoImg.src = "/app-assets/images/logo/New Project.png";
+        localStorage.setItem("sidebar-collapsed", "true");
+      } else {
+        document.body.classList.remove("menu-collapsed");
+        logoImg.src = "/app-assets/images/logo/Group 50655 (1).png";
+        localStorage.setItem("sidebar-collapsed", "false");
+      }
+    });
+  });
+</script>

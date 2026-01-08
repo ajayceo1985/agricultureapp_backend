@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" data-textdirection="ltr">
+ 
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy</title>
+  <style>
+    body {
+      font-family: 'Open Sans', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f2f9fc;
+      color: #333;
+      line-height: 1.6;
+    }
+ 
+    header {
+      background: linear-gradient(to bottom, #B0E0E6, #d8f3f9);
+      text-align: center;
+      padding: 80px 20px 60px;
+      color: #003545;
+    }
+ 
+    header h1 {
+      font-size: 3em;
+      margin-bottom: 10px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+ 
+    section#content {
+      padding: 50px 30px;
+      background-color: #ffffff;
+      margin: -40px auto 50px;
+      border-radius: 16px;
+      box-shadow: 0 6px 25px rgba(0, 0, 0, 0.06);
+      max-width: 850px;
+      position: relative;
+      z-index: 1;
+    }
+ 
+    .privacy-content {
+      font-size: 1.1em;
+      color: #333;
+    }
+ 
+    .privacy-content h2 {
+      font-size: 1.6em;
+      margin-top: 30px;
+      margin-bottom: 15px;
+      color: #007a99;
+      font-weight: 600;
+    }
+ 
+    .privacy-content p {
+      margin-bottom: 15px;
+      text-align: justify;
+    }
+ 
+    .privacy-content ul {
+      padding-left: 20px;
+      margin-bottom: 20px;
+    }
+ 
+    .privacy-content ul li {
+      margin-bottom: 10px;
+    }
+ 
+    footer {
+      background-color: #B0E0E6;
+      color: #003545;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.95em;
+      border-top: 1px solid #cce7ee;
+    }
+ 
+    footer p {
+      margin: 5px 0;
+    }
+ 
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2.2em;
+      }
+ 
+      section#content {
+        padding: 30px 20px;
+        margin-top: -30px;
+      }
+ 
+      .privacy-content {
+        font-size: 1em;
+      }
+ 
+      .privacy-content h2 {
+        font-size: 1.3em;
+      }
+    }
+  </style>
+</head>
+ 
+<body>
+ 
+  <!-- Header -->
+  <header>
+    <h1>Privacy Policy</h1>
+  </header>
+ 
+  <!-- Content -->
+  <section id="content">
+    <div class="privacy-content">
+      <%= privacy_data?.content_en.replace(/<\/?[^>]+(>|$)/g, "").replace(/&nbsp;/g, " ") %>
+    </div>
+  </section>
+ 
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 lazy_garden. All Rights Reserved.</p>
+  </footer>
+ 
+</body>
+ 
+</html>
+ 
+ 
+
+ 

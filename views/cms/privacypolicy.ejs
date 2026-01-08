@@ -1,0 +1,114 @@
+
+<section class="app-user-edit">
+  <div class="card">
+    <div class="card-body">
+      <div class="tab-content">
+        <div class="tab-pane active" id="account" aria-labelledby="account-tab" role="tabpanel">
+          <form action="" method="post" class="form-validate" enctype="multipart/form-data">
+
+            <!-- English Description -->
+            <div class="col-12">
+              <div class="mb-1">
+                <label class="form-label" for="summernote_en">Description (English)</label>
+                <textarea class="form-control textcolor" name="content_en" id="summernote_en" required><%= privacy.content_en %></textarea>
+                <div id="error-message-en" style="color: red; display: none">
+                  This field is required.
+                </div>
+              </div>
+            </div>
+
+            <!-- German Description -->
+            <div class="col-12">
+              <div class="mb-1">
+                <label class="form-label" for="summernote_de">Description (German)</label>
+                <textarea class="form-control textcolor" name="content_de" id="summernote_de" required><%= privacy.content_de %></textarea>
+                <div id="error-message-de" style="color: red; display: none">
+                  This field is required.
+                </div>
+              </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="col-12 d-flex flex-sm-row flex-column mt-2 justify-content-end">
+              <button type="submit" class="btn btn-success mb-1 mb-sm-0 me-0 me-sm-1 waves-effect waves-float waves-light">
+                Update
+              </button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- Summernote CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.css" rel="stylesheet" />
+
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <!-- Summernote JS -->
+  <script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.js"></script>
+
+<script>
+  $(document).ready(function () {
+    // Initialize Summernote for English
+    $('#summernote_en').summernote({
+      placeholder: 'Enter English content here',
+      tabsize: 2,
+      height: 300,
+      toolbar: [
+        ['style', ['style']],
+        ['font', ['bold', 'underline', 'clear']],
+        ['color', ['color']],
+        ['para', ['ul', 'ol', 'paragraph']],
+        ['table', ['table']],
+        ['insert', ['link', 'picture', 'video']],
+        ['view', ['fullscreen', 'codeview', 'help']],
+      ]
+    });
+
+    // Initialize Summernote for German
+    $('#summernote_de').summernote({
+      placeholder: 'Enter German content here',
+      tabsize: 2,
+      height: 300,
+      toolbar: [
+        ['style', ['style']],
+        ['font', ['bold', 'underline', 'clear']],
+        ['color', ['color']],
+        ['para', ['ul', 'ol', 'paragraph']],
+        ['table', ['table']],
+        ['insert', ['link', 'picture', 'video']],
+        ['view', ['fullscreen', 'codeview', 'help']],
+      ]
+    });
+
+    // Validation on submit
+    $('form').on('submit', function (event) {
+      let valid = true;
+
+      const validateEditor = (id, errorId) => {
+        const content = $(id).summernote('code');
+        const plainText = $('<div>').html(content).text().trim();
+        if (plainText === '') {
+          $(errorId).show();
+          valid = false;
+        } else {
+          $(errorId).hide();
+        }
+      };
+
+      validateEditor('#summernote_en', '#error-message-en');
+      validateEditor('#summernote_de', '#error-message-de');
+
+      if (!valid) {
+        event.preventDefault();
+      }
+    });
+  });
+</script>
+
+</body>
+</html>

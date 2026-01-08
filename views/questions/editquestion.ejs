@@ -1,0 +1,310 @@
+<!-- <div class="app-content content"> -->
+<div class="content-overlay"></div>
+<div class="header-navbar-shadow"></div>
+<div class="content-wrapper container-xxl p-0">
+  <div class="content-header">
+    <!-- <button onclick="goback()" class="btn btn-sm btn-primary h1 mb-1 m-0">
+        <i class="ph-bold ph-arrow-left d-block"></i>
+      </button> -->
+  </div>
+
+  <div class="content-body">
+    <div class="card">
+      <div class="card-header">
+        <h4 class="card-title">Edit Question</h4>
+      </div>
+
+      <div class="card-body">
+        <form action="/admin/updatequestions/<%= findDetails.id %>" method="POST">
+          <div class="row">
+
+            <!-- Question -->
+            <div class="col-12">
+              <div class="pb-1 row">
+                <div class="col-sm-3">
+                  <label class="col-form-label" for="questions">Question(EN)</label>
+                </div>
+                <div class="col-sm-9">
+                  <input type="text" id="question_en" required class="form-control" name="question_en" value="<%- findDetails.question_en %>" placeholder="Please Enter question" />
+                </div>
+              </div>
+            </div>
+            <!-- Question -->
+            <div class="col-12">
+              <div class="pb-1 row">
+                <div class="col-sm-3">
+                  <label class="col-form-label" for="questions">Question(DE)</label>
+                </div>
+                <div class="col-sm-9">
+                  <input type="text" id="question_de" class="form-control" name="question_de" value="<%- findDetails.question_de %>" placeholder="Please Enter question" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Existing Options -->
+            <input type="hidden" id="option_data" value="<%= count %>">
+            <div id="optionsContainer">
+              <% find_ans.forEach((content, i) => { %>
+              <div class="option-group border rounded p-2 mb-2" data-option-id="<%- content.id %>">
+                <!-- Option EN -->
+                <div class="col-12 option-field">
+                  <div class="pb-1 row">
+                    <div class="col-sm-3">
+                      <label class="col-form-label">Option (EN) <%= i + 1 %></label>
+                    </div>
+                    <div class="col-sm-9 d-flex">
+                      <input type="hidden" name="optionId[]" value="<%- content.id %>">
+                      <input type="text" class="form-control option-en" name="option_EN[]" placeholder="Add option" value="<%- content.answer_en %>" required>
+                      <button type="button" class="btn btn-danger btn-sm ms-2 delete-option-btn"><i class="me-80" data-feather="trash"></i></button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Option DE -->
+                <div class="col-12 option-field">
+                  <div class="pb-1 row">
+                    <div class="col-sm-3">
+                      <label class="col-form-label">Option (DE) <%= i + 1 %></label>
+                    </div>
+                    <div class="col-sm-9">
+                      <input type="text" class="form-control option-de" name="option_DE[]" placeholder="Add option" value="<%- content.answer_de %>" required>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Percentage -->
+                <div class="col-12 option-field">
+                  <div class="pb-1 row">
+                    <div class="col-sm-3">
+                      <label class="col-form-label">Percentage(%)</label>
+                    </div>
+                    <div class="col-sm-9">
+                      <input type="number" min="0" max="100" class="form-control percentage" name="option_percentage[]" placeholder="Add percentage" value="<%- content.persentage %>" required>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Type -->
+                <div class="col-12 option-field">
+                  <div class="pb-1 row">
+                    <div class="col-sm-3">
+                      <label class="col-form-label">Type</label>
+                    </div>
+                    <div class="col-sm-9">
+                      <select class="form-control type-select" name="option_type[]" required>
+                        <option value="1" <%= content.type == 1 ? 'selected' : '' %>>Plus</option>
+                        <option value="2" <%= content.type == 2 ? 'selected' : '' %>>Minus</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <% }) %>
+
+              <input type="hidden" id="deletedOptions" name="deletedOptions" value="">
+
+
+            </div>
+
+            <!-- Submit -->
+            <div class="col-sm-9 offset-sm-3 mt-2">
+              <button type="submit" class="btn btn-primary me-1">Submit</button>
+              <button type="button" onclick="goback()" class="btn btn-sm btn-primary">
+                Back
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- </div> -->
+<script src="../../../app-assets/vendors/js/forms/validation/jquery.validate.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<!-- JavaScript -->
+<!-- Add this in your HTML head or just before the script -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const deletedOptions = [];
+
+    document.querySelectorAll('.delete-option-btn').forEach((btn) => {
+      btn.addEventListener('click', function() {
+        const group = this.closest('.option-group');
+        const optionId = group.getAttribute('data-option-id');
+
+        // Show SweetAlert confirmation
+        Swal.fire({
+          title: 'Are you sure?',
+          text: 'Do you really want to delete this option?',
+          icon: 'warning',
+          showCancelButton: true,
+          confirmButtonColor: '#d33',
+          cancelButtonColor: '#3085d6',
+          confirmButtonText: 'Yes, delete it!',
+        }).then((result) => {
+          if (result.isConfirmed) {
+            // 1. Add to deletedOptions input
+            if (optionId) {
+              deletedOptions.push(optionId);
+              document.getElementById('deletedOptions').value = deletedOptions.join(',');
+            }
+
+            // 2. Remove option from DOM
+            group.remove();
+
+            // 3. Hit the API (soft delete or log it server-side)
+            fetch('/admin/optionDelete', {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                  deletedOptions: optionId.toString()
+                }), // key fix here
+              })
+
+              .then(res => res.json())
+              .then(data => {
+                if (data.success) {
+                  console.log('Option marked for deletion');
+                } else {
+                  console.error('Failed to delete option');
+                }
+              })
+              .catch(err => console.error('API error:', err));
+          }
+        });
+      });
+    });
+  });
+</script>
+
+
+
+
+<script>
+  $(document).ready(function() {
+    // Add custom validation methods
+    jQuery.validator.addMethod("noSpace", function(value, element) {
+      return value == '' || value.trim().length != 0;
+    }, "Space cannot be allowed");
+
+    jQuery.validator.addMethod("validPercentage", function(value, element) {
+      const val = parseFloat(value);
+      return !isNaN(val) && val >= 0 && val <= 100;
+    }, "Please enter a valid percentage between 0 and 100");
+
+    jQuery.validator.addMethod("percentageSum", function() {
+      let total = 0;
+      $('.percentage').each(function() {
+        const val = parseFloat($(this).val()) || 0;
+        total += val;
+      });
+      return total === 100;
+    }, "The sum of all percentages must be exactly 100%");
+
+    // Initialize form validation
+    $("#editForm").validate({
+      ignore: [],
+      rules: {
+        "question_en": {
+          required: true,
+          noSpace: true
+        },
+        "question_de": {
+          required: true,
+          noSpace: true
+        },
+        "option_EN[]": {
+          required: true,
+          noSpace: true
+        },
+        "option_DE[]": {
+          required: true,
+          noSpace: true
+        },
+        "option_percentage[]": {
+          required: true,
+          noSpace: true,
+          validPercentage: true
+        },
+        "option_percentage": {
+          percentageSum: true
+        }
+      },
+      messages: {
+        "question_en": {
+          required: "This field is required!"
+        },
+        "question_de": {
+          required: "This field is required!"
+        },
+        "option_EN[]": {
+          required: "This field is required!"
+        },
+        "option_DE[]": {
+          required: "This field is required!"
+        },
+        "option_percentage[]": {
+          required: "This field is required!",
+          validPercentage: "Please enter a value between 0 and 100"
+        }
+      },
+      errorPlacement: function(error, element) {
+        error.addClass('text-danger mt-1');
+        error.insertAfter(element);
+      },
+      submitHandler: function(form) {
+        // Additional validation before submit
+        const totalPercentage = calculateTotalPercentage();
+
+        if (totalPercentage !== 100) {
+          Swal.fire({
+            icon: 'error',
+            title: 'Invalid Percentages',
+            text: 'The sum of all percentages must be exactly 100%'
+          });
+          return false;
+        }
+
+        form.submit();
+      }
+    });
+
+    // Calculate total percentage
+    function calculateTotalPercentage() {
+      let total = 0;
+      $('.percentage').each(function() {
+        const val = parseFloat($(this).val()) || 0;
+        total += val;
+      });
+      return total;
+    }
+
+    // Update percentage values on input change
+    $('body').on('input', '.percentage', function() {
+      const $this = $(this);
+      let val = parseFloat($this.val()) || 0;
+
+      // Ensure value stays within bounds
+      if (val < 0) {
+        $this.val(0);
+        val = 0;
+      } else if (val > 100) {
+        $this.val(100);
+        val = 100;
+      }
+
+      // Update the total percentage display (optional)
+      const total = calculateTotalPercentage();
+      // You could display this somewhere if you want
+    });
+  });
+
+  function goback() {
+    window.history.back();
+  }
+</script>

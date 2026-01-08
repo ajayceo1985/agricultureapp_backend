@@ -1,0 +1,91 @@
+
+
+<section class="app-user-edit">
+  <div class="card">
+    <div class="card-body">
+      <form action="/admin/contant_update" method="post" class="form-validate" enctype="multipart/form-data">
+        
+        <div class="col-12">
+          <div class="mb-1">
+            <label class="form-label" for="summernote_en">Description (English)</label>
+            <textarea class="form-control textcolor" name="description_en" id="summernote_en" required><%= contant.description_en %></textarea>
+            <div id="error-message-en" style="color: red; display: none;">This field is required.</div>
+          </div>
+        </div>
+
+        <div class="col-12">
+          <div class="mb-1">
+            <label class="form-label" for="summernote_de">Description (German)</label>
+            <textarea class="form-control textcolor" name="description_de" id="summernote_de" required><%= contant.description_de %></textarea>
+            <div id="error-message-de" style="color: red; display: none;">This field is required.</div>
+          </div>
+        </div>
+
+        <div class="col-12 d-flex flex-sm-row flex-column mt-2 justify-content-end">
+          <button type="submit" class="btn btn-success mb-1 mb-sm-0 me-0 me-sm-1">Update</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- jQuery + Summernote Scripts -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.css" rel="stylesheet" />
+<script>
+  $(document).ready(function () {
+    $('#summernote_en').summernote({
+      placeholder: 'Enter English content here',
+      tabsize: 2,
+      height: 300,
+      toolbar: [
+        ['style', ['style']],
+        ['font', ['bold', 'underline', 'clear']],
+        ['color', ['color']],
+        ['para', ['ul', 'ol', 'paragraph']],
+        ['table', ['table']],
+        ['insert', ['link', 'picture', 'video']],
+        ['view', ['fullscreen', 'codeview', 'help']],
+      ]
+    });
+
+    $('#summernote_de').summernote({
+      placeholder: 'Enter German content here',
+      tabsize: 2,
+      height: 300,
+      toolbar: [
+        ['style', ['style']],
+        ['font', ['bold', 'underline', 'clear']],
+        ['color', ['color']],
+        ['para', ['ul', 'ol', 'paragraph']],
+        ['table', ['table']],
+        ['insert', ['link', 'picture', 'video']],
+        ['view', ['fullscreen', 'codeview', 'help']],
+      ]
+    });
+
+    $('form').on('submit', function (event) {
+      let valid = true;
+
+      const validate = (id, errorId) => {
+        const content = $(id).summernote('code');
+        const plain = $('<div>').html(content).text().trim();
+        if (plain === '') {
+          $(errorId).show();
+          valid = false;
+        } else {
+          $(errorId).hide();
+        }
+      };
+
+      validate('#summernote_en', '#error-message-en');
+      validate('#summernote_de', '#error-message-de');
+
+      if (!valid) event.preventDefault();
+    });
+  });
+</script>
+
+</body>
+</html>

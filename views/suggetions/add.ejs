@@ -1,0 +1,54 @@
+<div class="card shadow rounded-3">
+  <div class="card-body">
+    <form method="POST" action="/admin/createsuggestion">
+      <div class="row">
+        <!-- Type -->
+        <div class="col-md-6 mb-3">
+          <label for="type" class="form-label">Recommendation</label>
+          <input type="text" id="type" name="type" class="form-control" required>
+        </div>
+
+        <!-- Start Month -->
+        <div class="col-md-6 mb-3">
+          <label for="start_month" class="form-label">Start Month</label>
+          <input type="text" id="start_month" name="start_month" class="form-control" required >
+        </div>
+
+        <!-- End Month -->
+        <div class="col-md-6 mb-3">
+          <label for="end_month" class="form-label">End Month</label>
+          <input type="text" id="end_month" name="end_month" class="form-control" required >
+        </div>
+
+        <!-- Lower Temp -->
+        <div class="col-md-6 mb-3">
+          <label for="lower_temp" class="form-label">Temp Lower</label>
+          <input type="number" step="0.01" name="lower_temp" id="lower_temp" class="form-control" >
+        </div>
+
+        <!-- Upper Temp -->
+        <div class="col-md-6 mb-3">
+          <label for="upper_temp" class="form-label">Temp Upper</label>
+          <input type="number" step="0.01" name="upper_temp" id="upper_temp" class="form-control" >
+        </div>
+
+        <!-- Lower Water -->
+        <div class="col-md-6 mb-3">
+          <label for="lower_water" class="form-label">Lower Water</label>
+          <input type="number" step="0.01" name="lower_water" id="lower_water" class="form-control" >
+        </div>
+
+        <!-- Upper Water -->
+        <div class="col-md-6 mb-3">
+          <label for="upper_water" class="form-label">Upper Water</label>
+          <input type="number" step="0.01" name="upper_water" id="upper_water" class="form-control" >
+        </div>
+      </div>
+
+      <div class="d-flex justify-content-between mt-4">
+        <a href="/admin/suggestionlist" class="btn btn-secondary">Back</a>
+        <button type="submit" class="btn btn-success">Update</button>
+      </div>
+    </form>
+  </div>
+</div>

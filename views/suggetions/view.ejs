@@ -1,0 +1,73 @@
+
+<%
+  // Map numeric types to season names
+  const seasonNames = {
+    1: "Spring",
+    2: "Sommer",
+    3: "Autumn",
+    4: "Winter",
+  };
+%>
+
+<div class="card shadow rounded-3 mt-4">
+  <div class="card-body">
+    <form>
+      <div class="row">
+        <!-- Type -->
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Recommendation</label>
+          <input type="text" class="form-control" readonly value="<%= seasonNames[suggestion.type] || 'Unknown' %>">
+        </div>
+
+        <!-- Start Month -->
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Start Month</label>
+          <input type="text" class="form-control" readonly value="<%= suggestion.start_month || '—' %>">
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Start Month(in german)</label>
+          <input type="text" class="form-control" readonly value="<%= suggestion.startMonthDe || '—' %>">
+        </div>
+
+        <!-- End Month -->
+        <div class="col-md-6 mb-3">
+          <label class="form-label">End Month</label>
+          <input type="text" class="form-control" readonly value="<%= suggestion.end_month || '—' %>">
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label">End Month(in german)</label>
+          <input type="text" class="form-control" readonly value="<%= suggestion.endMonthDe || '—' %>">
+        </div>
+
+        <!-- Lower Temp -->
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Temp Lower (&deg;C)</label>
+          <input type="text" class="form-control" readonly value="<%= suggestion.lower_temp ?? '—' %>">
+        </div>
+
+        <!-- Upper Temp -->
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Temp Upper (&deg;C)</label>
+          <input type="text" class="form-control" readonly value="<%= suggestion.upper_temp ?? '—' %>">
+        </div>
+
+        <!-- Lower Water -->
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Lower Water(/week)</label>
+          <input type="text" class="form-control" readonly value="<%= suggestion.lower_water ?? '—' %>">
+        </div>
+
+        <!-- Upper Water -->
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Upper Water(/week)</label>
+          <input type="text" class="form-control" readonly value="<%= suggestion.upper_water ?? '—' %>">
+        </div>
+      </div>
+
+      <div class="d-flex justify-content-between mt-4">
+        <a href="/admin/suggestionlist" class="btn btn-secondary">Back</a>
+      </div>
+    </form>
+  </div>
+</div>

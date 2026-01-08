@@ -1,0 +1,170 @@
+<div class="card shadow rounded-3">
+  <div class="card-body">
+    <section id="dashboard-stats">
+      <div class="row g-3 px-2 py-1">
+        <style>
+          .icon_up {
+            font-size: 40px;
+            height: 50px !important;
+            width: 50px;
+          }
+        </style>
+
+        <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+          <a href="/admin/userlist" class="text-decoration-none">
+            <div class="stat-card p-3 shadow-sm rounded-3 text-center d-flex justify-content-between">
+              <div class="icon-circle" style="height: 70%">
+                <i class="icon_up" data-feather="users"></i>
+              </div>
+              <div>
+                <h5 class="fw-bold"><%= userCount %></h5>
+                <p class="mb-0">Users</p>
+              </div>
+            </div>
+          </a>
+        </div>
+        <!-- <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+          <a href="/admin/userlist" class="text-decoration-none">
+            <div class="stat-card p-3 shadow-sm rounded-3 text-center d-flex justify-content-between">
+              <div class="icon-circle" style="height: 70%">
+                <i class="icon_up" data-feather="home"></i>
+              </div>
+              <div>
+                <h5 class="fw-bold"><%= userCount %></h5>
+                <p class="mb-0">Contant</p>
+              </div>
+            </div>
+          </a>
+        </div> -->
+        <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+          <a href="/admin/questionslist" class="text-decoration-none">
+            <div class="stat-card p-3 shadow-sm rounded-3 text-center d-flex justify-content-between">
+              <div class="icon-circle" style="height: 70%">
+                <i class="icon_up" data-feather="help-circle"></i>
+              </div>
+              <div>
+                <h5 class="fw-bold"><%= questionCount %></h5>
+                <p class="mb-0">Questions</p>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+          <a href="/admin/suggestionlist" class="text-decoration-none">
+            <div class="stat-card p-3 shadow-sm rounded-3 text-center d-flex justify-content-between">
+              <div class="icon-circle" style="height: 70%">
+                <i class="icon_up" data-feather="message-square"></i>
+              </div>
+              <div>
+                <h5 class="fw-bold"><%= userCount %></h5>
+                <p class="mb-0">Suggestion</p>
+              </div>
+            </div>
+          </a>
+        </div>
+        <!-- <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+          <a href="/admin/newslatter" class="text-decoration-none">
+            <div class="stat-card p-3 shadow-sm rounded-3 text-center d-flex justify-content-between">
+              <div class="mail" style="height: 70%">
+                <i class="icon_up" data-feather="mail"></i>
+              </div>
+              <div>
+                <h5 class="fw-bold"><%= newlatterCount %></h5>
+                <p class="mb-0">NewsLatter</p>
+              </div>
+            </div>
+          </a>
+        </div> -->
+        <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+          <a href="/admin/lawdetails" class="text-decoration-none">
+            <div class="stat-card p-3 shadow-sm rounded-3 text-center d-flex justify-content-between">
+              <div class="icon-circle" style="height: 70%">
+                <i class="icon_up" data-feather="mail"></i>
+              </div>
+              <div>
+                <h5 class="fw-bold"><%= lawCount %></h5>
+                <p class="mb-0">Lawdetails</p>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+          <a href="/admin/subscriptionlist" class="text-decoration-none">
+            <div class="stat-card p-3 shadow-sm rounded-3 text-center d-flex justify-content-between">
+              <div class="icon-circle" style="height: 70%">
+                <i class="icon_up" data-feather="file-text"></i>
+              </div>
+              <div>
+                <h5 class="fw-bold"><%= subscribedUsersCount %></h5>
+                <p class="mb-0">Total Subscribed Users</p>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+          <a href="/admin/subscriptionlist" class="text-decoration-none">
+            <div class="stat-card p-3 shadow-sm rounded-3 text-center d-flex justify-content-between">
+              <div class="icon-circle" style="height: 70%">
+                <i class="icon_up" data-feather="file-text"></i>
+              </div>
+              <div>
+                <h5 class="fw-bold"><%= totalSubscriptionAmount.toFixed(2) %></h5>
+                <p class="mb-0">Total Subscription Amount</p>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- Feather Icons Script -->
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    feather.replace();
+  });
+</script>
+
+
+
+
+<!-- Custom CSS -->
+<style>
+  .stat-card {
+    background-color: #ffffff;
+    transition: transform 0.2s ease-in-out;
+    border: 1px solid #f0f0f0;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+  }
+
+  .icon-circle {
+    background-color: #ffffff;
+    border-radius: 50%;
+    width: 70px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .icon-circle i {
+    color: #28a745;
+    width: 40px;
+    height: 40px;
+  }
+
+  .stat-card h5 {
+    font-size: 1.4rem;
+    color: #28a745;
+  }
+
+  .stat-card p {
+    color: #28a745;
+    font-size: 0.95rem;
+  }
+</style>

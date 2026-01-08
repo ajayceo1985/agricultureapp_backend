@@ -1,0 +1,126 @@
+<div class="card shadow rounded-3 mt-4">
+  <div class="card-body">
+    <form method="POST" action="/admin/updatepesticide/<%= pesticide.id %>">
+  <div class="row">
+    <input type="hidden" name="type" value="<%= type || 1 %>">
+
+    <!-- Month Dropdown -->
+    <div class="col-md-6 mb-3">
+      <label for="month" class="form-label">Month</label>
+      <select id="month" name="month" class="form-control" required>
+        <option value="">-- Select Month --</option>
+        <% 
+          const months = [
+            'January','February','March','April','May','June',
+            'July','August','September','October','November','December'
+          ];
+          months.forEach(m => { 
+        %>
+          <option value="<%= m %>" <%= pesticide.month === m ? 'selected' : '' %>><%= m %></option>
+        <% }) %>
+      </select>
+    </div>
+
+    <!-- Fertilizer Name Dropdown -->
+    <div class="col-md-6 mb-3">
+      <label for="pesticide_name" class="form-label">Fertilizer Name</label>
+      <select id="pesticide_name" name="pesticide_name" class="form-control" required>
+        <option value="">-- Select Fertilizer --</option>
+        <% customFertilizers.forEach(f => { %>
+        <option 
+          value="<%= f.pesticide_name %>" 
+          data-nitrogen="<%= f.nitrogen %>" 
+          data-phosphorus="<%= f.phosphorus %>" 
+          data-potassium="<%= f.cadmium %>" 
+          data-short="<%= f.pesticide_name_short %>" 
+          <%= pesticide.pesticide_name === f.pesticide_name ? 'selected' : '' %>
+        >
+          <%= f.pesticide_name %>
+        </option>
+        <% }) %>
+        <option value="No Pesticide" data-nitrogen="0" data-phosphorus="0" data-potassium="0" data-short="" <%= pesticide.pesticide_name === "No Pesticide" ? 'selected' : '' %>>
+          No Fertilizer
+        </option>
+      </select>
+    </div>
+
+    <!-- Fertilizer Short Name -->
+    <div class="col-md-4 mb-3">
+      <label for="pesticide_name_short" class="form-label">Fertilizer Short Name</label>
+      <input type="text" id="pesticide_name_short" name="pesticide_name_short" class="form-control" value="<%= pesticide.pesticide_name_short || '' %>">
+    </div>
+
+    <!-- Nitrogen -->
+    <div class="col-md-4 mb-3">
+      <label for="nitrogen" class="form-label">Nitrogen(%)</label>
+      <input type="number" step="0.01" id="nitrogen" name="nitrogen" class="form-control" value="<%= pesticide.nitrogen || 0 %>">
+    </div>
+
+    <!-- Phosphorus -->
+    <div class="col-md-4 mb-3">
+      <label for="phosphorus" class="form-label">Phosphorus(%)</label>
+      <input type="number" step="0.01" id="phosphorus" name="phosphorus" class="form-control" value="<%= pesticide.phosphorus || 0 %>">
+    </div>
+
+    <!-- Potassium -->
+    <div class="col-md-4 mb-3">
+      <label for="cadmium" class="form-label">Potassium(%)</label>
+      <input type="number" step="0.01" id="cadmium" name="cadmium" class="form-control" value="<%= pesticide.cadmium || 0 %>">
+    </div>
+
+    <!-- Quantity per sqm -->
+    <div class="col-md-6 mb-3">
+      <label for="quantity_per_sqm" class="form-label">Quantity (per sqm)</label>
+      <input type="number" step="0.01" id="quantity_per_sqm" name="quantity_per_sqm" class="form-control" value="<%= pesticide.quantity_per_sqm ?? '' %>">
+    </div>
+
+    <!-- Hidden Fields -->
+    <input type="hidden" id="pesticide_id" name="pesticide_id" value="<%= pesticide.pesticide_id || 0 %>">
+    <input type="hidden" id="variant_id" name="variant_id" value="<%= pesticide.varient_id || 0 %>">
+
+    <div class="d-flex justify-content-between mt-4">
+      <a href="/admin/pesticidelist" class="btn btn-secondary">Back</a>
+      <button type="submit" class="btn btn-success">Update</button>
+    </div>
+  </div>
+</form>
+
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const pesticideDropdown = document.getElementById("pesticide_name");
+    const quantityField = document.getElementById("quantity_per_sqm");
+    const nitrogenField = document.getElementById("nitrogen");
+    const phosphorusField = document.getElementById("phosphorus");
+    const cadmiumField = document.getElementById("cadmium");
+
+    pesticideDropdown.addEventListener("change", () => {
+      if (pesticideDropdown.value === "No Pesticide") {
+        quantityField.value = 0;
+        nitrogenField.value = 0;
+        phosphorusField.value = 0;
+        cadmiumField.value = 0;
+      }
+    });
+  });
+</script>
+
+<script>
+  const pesticideSelect = document.getElementById('pesticide_name');
+  pesticideSelect.addEventListener('change', function() {
+    const selected = this.selectedOptions[0];
+    document.getElementById('pesticide_name_short').value = selected.dataset.short || '';
+    document.getElementById('nitrogen').value = selected.dataset.nitrogen || 0;
+    document.getElementById('phosphorus').value = selected.dataset.phosphorus || 0;
+    document.getElementById('cadmium').value = selected.dataset.potassium || 0;
+  });
+
+  // Auto-fill on page load if a fertilizer is already selected
+  if (pesticideSelect.value) {
+    pesticideSelect.dispatchEvent(new Event('change'));
+  }
+</script>
